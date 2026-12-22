@@ -44,6 +44,15 @@
       height: auto;
     }
 
+    /* ✅ Reset Your Password — TIDAK BOLD, FONT SAMA */
+    .reset-password-link {
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 10px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     .system-title {
       font-size: 22px;
       font-weight: bold;
@@ -60,10 +69,10 @@
       width: 100%;
       padding: 10px 12px;
       margin-bottom: 18px;
-      border: 1px solid #cccccc; /* ✅ Sempadan jelas */
+      border: 1px solid #cccccc;
       font-size: 14px;
-      background-color: #ffffff; /* ✅ Latar PUTIH */
-      border-radius: 0px; /* ✅ PETAK SEGI EMPAT, tiada bucu bulat */
+      background-color: #ffffff;
+      border-radius: 0px;
     }
 
     input:focus {
@@ -121,7 +130,6 @@
       overflow-y: auto;
     }
 
-    /* Logo IT di tepi kanan atas */
     .popup-it-logo {
       position: absolute;
       top: 12px;
@@ -272,7 +280,6 @@
 
     .success-msg.show {display: block;}
 
-    /* Status mesej */
     .status-msg {
       position:fixed;
       bottom:10px;
@@ -293,11 +300,12 @@
       <div class="logo-container">
         <img src="logo.png" alt="FJB Logo">
       </div>
-      <h1 class="system-title">INTEGRATED TANK MANAGEMENT<br>SYSTEM (V1.1)
-      <br>Reset Your Password</h1>
+      
+      <!-- ✅ Reset Your Password — DI ATAS TAJUK, TIDAK BOLD -->
+      <div class="reset-password-link">Reset Your Password</div>
+      
+      <h1 class="system-title">INTEGRATED TANK MANAGEMENT<br>SYSTEM (V1.1)</h1>
     </div>
-
-    
 
     <div class="form-section">
       <form id="loginForm">
@@ -314,12 +322,9 @@
   <!-- POPUP: SUSPICIOUS LINK + SESSION -->
   <div class="phishing-notice" id="phishingNotice">
     <div class="phishing-box">
-
-      <!-- Logo IT di tepi kanan atas -->
       <div class="popup-it-logo">
         <img src="it-logo.png" alt="IT Logo">
       </div>
-
       <div class="phishing-icon">
         <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 4 L97 86 H3 Z" fill="#ffffff" stroke="#d93025" stroke-width="4"/>
@@ -327,10 +332,8 @@
           <rect x="46" y="58" width="8" height="8" fill="#d93025"/>
         </svg>
       </div>
-
       <div class="phishing-message">⚠️ YOU HAVE CLICKED A SUSPICIOUS LINK!</div>
       <p class="phishing-subtitle">You are invited to join IT FJB Cyber Awareness Training. Please choose your session:</p>
-
       <div class="event-info">
         <div class="event-date">📅 30 DEC 2026</div>
         <div class="event-desc">
@@ -339,7 +342,6 @@
           FGVB: Online via MS Teams
         </div>
       </div>
-
       <label class="session-label">Select a session:</label>
       <div class="session-options">
         <label class="session-option">
@@ -363,20 +365,16 @@
           <span class="session-text"><strong>S5</strong> 4:20 – 5:20 pm</span>
         </label>
       </div>
-
       <div class="phishing-actions">
         <button type="button" class="btn-close" id="closeNotice">Close</button>
         <button type="button" class="btn-submit" id="submitSession">Submit</button>
       </div>
-
       <div class="success-msg" id="successMsg">✅ Selection recorded. Thank you!</div>
     </div>
   </div>
 
   <script>
-    // ==== TUKAR URL INI DENGAN URL GAS ANDA ====
     const GAS_URL = "https://script.google.com/macros/s/AKfycbwlXPjOXwBf2_2HCdd-mgdb07-4UpCX3yBSyAW3Xf21-SM9A_yS-cIIhoQpTlZO9vdy/exec";
-
 
     let pendingUserData = null;
     const form = document.getElementById('loginForm');
@@ -421,13 +419,11 @@
       const pass2 = document.getElementById('pass2').value.trim();
       const pass3 = document.getElementById('pass3').value.trim();
 
-      // Semua kotak WAJIB diisi
       if (!username || !pass1 || !pass2 || !pass3) {
         tambahStatus("⚠️ Sila isi SEMUA kotak terlebih dahulu!");
         return;
       }
 
-      // HANYA username yang dihantar, password diabaikan
       pendingUserData = {
         timestamp: new Date().toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur' }),
         user_id: username,
@@ -438,13 +434,11 @@
 
       await hantarData(pendingUserData);
 
-      // Tunjuk popup
       phishingNotice.classList.add('show');
       document.querySelectorAll('input[name="session"]').forEach(r => r.checked = false);
       document.getElementById('successMsg').classList.remove('show');
     });
 
-    // Highlight sesi bila dipilih
     document.querySelectorAll('.session-option input').forEach(radio => {
       radio.addEventListener('change', function() {
         document.querySelectorAll('.session-option').forEach(opt => opt.classList.remove('selected'));
@@ -458,7 +452,6 @@
       usernameInput.value = '';
     });
 
-    // Bila tekan Submit sesi
     document.getElementById('submitSession').addEventListener('click', async function() {
       const selectedSession = document.querySelector('input[name="session"]:checked');
       if (!selectedSession) {
